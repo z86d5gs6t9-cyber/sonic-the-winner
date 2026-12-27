@@ -15,7 +15,8 @@ jobs:
       - name: Checkout Macro Assembler AS
         uses: actions/checkout@v4
         with:
-          repository: flamewing/asl
+          repository: Macroassembler-AS/asl-releases
+          ref: upstream
           path: asl-src
 
       - name: Install Lua and build AS
