@@ -6,10 +6,10 @@ Sonic_Peelout:
 		btst	#1,spindash_flag(a0)	; Är Peel-Out redan aktiv?
 		bne.s	Sonic_PeeloutCharge	; Om ja, hoppa till laddningsloopen
 		cmpi.b	#id_LookUp,obAnim(a0)	; Tittar Sonic uppåt just nu?
-		bne.s	.return			; Om nej, avsluta
+		bne.s	Sonic_Peelout_Return	; Om nej, avsluta
 		move.b	(v_jpadpress2).w,d0	; Läs av nya knapptryck
 		andi.b	#btnABC,d0		; Tryckte spelaren på A, B eller C?
-		beq.s	.return			; Om nej, avsluta
+		beq.s	Sonic_Peelout_Return	; Om nej, avsluta
 
 		; Starta Peel-Out!
 		move.b	#id_Run,obAnim(a0)	; Byt till spring-animationen
@@ -74,5 +74,5 @@ Sonic_PeeloutCharge:
 .resetdone:
 		bsr.w	Sonic_LevelBound
 		bsr.w	Sonic_AnglePos
-.return:
+Sonic_Peelout_Return:
 		rts
