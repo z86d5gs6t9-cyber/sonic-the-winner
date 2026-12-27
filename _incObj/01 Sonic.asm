@@ -315,7 +315,9 @@ Sonic_Water:
 
 ; Obj01_MdNormal:
 Sonic_MdNormal:	; While Sonic is on the ground and not rolling
-		bsr.w	Sonic_Jump				; check if we need to jump
+		bsr.w	Sonic_Jump				; check if we need to 		
+		bsr.w	Sonic_SpinDash	
+		bsr.w	Sonic_Peelout
 		bsr.w	Sonic_SlopeResistWalk			; handle resistance from running up slopes
 		bsr.w	Sonic_Move				; handle Sonic's left/right movement
 		bsr.w	Sonic_Roll				; check if we need to roll
@@ -2355,18 +2357,19 @@ Sonic_Animate:
 
 ; ---------------------------------------------------------------------------
 ; Animation scripts - Sonic (also includes constants for frame IDs)
-; SonicAniData:
-		include	"_anim/Sonic.asm"
+SonicAniData:
+		include "_anim/Sonic.asm"
 ; ---------------------------------------------------------------------------
 
+		include	"_incObj/Sonic SpinDash.asm"
+		include	"_incObj/Sonic Peelout.asm"
 
 ; ===========================================================================
+; Sonic graphics loading subroutine (DPLC)
 ; ---------------------------------------------------------------------------
-; Sonic graphics loading subroutine (DPLC - Dynamic Pattern Load Cues)
-; ---------------------------------------------------------------------------
-
-; LoadSonicDynPLC:
 Sonic_LoadGfx:
+; LoadSonicDynPLC:
+
 		moveq	#0,d0
 		move.b	obFrame(a0),d0				; load frame number
 		cmp.b	(v_sonframenum).w,d0			; has frame changed?
