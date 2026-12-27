@@ -136,7 +136,7 @@ id_Slide:	sonani	SonAni_Slide	; $1B
 id_Null:	sonani	SonAni_Null	; $1C
 id_Float3:	sonani	SonAni_Float3	; $1D
 id_Float4:	sonani	SonAni_Float4	; $1E
-
+id_SpinDash:	sonani	SonAni_SpinDash
 ; ---------------------------------------------------------------------------
 ; --- Special animations (walk/run/roll/push) ---
 ; Sonic handles animations with a start value of $80 or greater separately.
@@ -313,3 +313,8 @@ SonAni_Float4:	dc.b 3
 		dc.b fr_Float1
 		dc.b afChange, id_Walk
 		even
+SonAni_SpinDash:	dc.b 0
+		dc.b fr_Roll1, fr_Roll2, fr_Roll5, fr_Roll3, fr_Roll4, fr_Roll5
+		dc.b afEnd
+		even
+
