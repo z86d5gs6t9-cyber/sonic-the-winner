@@ -34,7 +34,13 @@ ScrollHoriz:
 MoveScreenHoriz:
 		move.w	(v_player+obX).w,d0			; get Sonic's current X-position
 		sub.w	(v_screenposx).w,d0			; d0 = Sonic's distance from left edge of screen
-
+		tst.w	(v_cameralag).w		; Är kamerafördröjning aktiv?
+		beq.s	.nocameralag		; Om 0, kör som vanligt
+		sub.w	(v_cameralag).w,d0	; Dra bort kamerafördröjningen
+		subi.w	#$100,(v_cameralag).w	; Minska fördröjningen gradvis
+		bcc.s	.nocameralag
+		move.w	#0,(v_cameralag).w	; Nollställ när den är klar
+.nocameralag:
 		subi.w	#(screen_width/2)-16,d0			; is distance less than 144px?
 	if FixBugs
 		; Fix horizontal wrap bug (left)
