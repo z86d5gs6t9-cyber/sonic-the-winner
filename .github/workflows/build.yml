@@ -6,28 +6,17 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Lua and build tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y lua5.3 build-essential wget
-
-      - name: Build Macro Assembler AS
-        run: |
-          wget http://rwth-aachen.de
-          tar -xzf asl-current.tar.gz
-          cd asl-current
-          cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
-          make
-          sudo make install
+      - name: Install AS and Lua
+        run: brew install asl lua
 
       - name: Compile Sonic 1 ROM
-        run: lua5.3 build.lua
+        run: lua build.lua
 
       - name: Upload built ROM
         uses: actions/upload-artifact@v4
