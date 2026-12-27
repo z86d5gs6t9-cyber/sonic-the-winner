@@ -5,8 +5,7 @@
 
 LevelSizeLoad:
 		moveq	#0,d0					; clear d0
-		move.b	d0,(v_unused7).w			; clear unused variables
-		move.b	d0,(v_unused8).w			; ''
+		move.w	d0,(v_cameralag).w			; ''
 		move.b	d0,(v_unused9).w			; ''
 		move.b	d0,(v_unused10).w			; ''
 		move.b	d0,(v_dle_routine).w			; reset DynamicLevelEvents routine
