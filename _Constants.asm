@@ -402,7 +402,9 @@ objoff_3C:		equ $3C
 objoff_3D:		equ $3D
 objoff_3E:		equ $3E
 objoff_3F:		equ $3F
-
+; Object variables used by Sonic
+spindash_flag:		equ objoff_39	; Bit 0 = Spin Dash aktiv, Bit 1 = Peelout aktiv
+spindash_counter:	equ objoff_3A	; Laddningsmätare (word: $3A-$3B)
 ; Object variables used by bosses
 obBossHits:		equ obColProp				; number of remaining hit points for boss, defaults to 8
 obBossX:		equ objoff_30				; base X boss position (2 bytes)
