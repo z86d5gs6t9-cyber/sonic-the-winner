@@ -12,12 +12,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Lua and AS
+      - name: Install Lua and build AS
         run: |
           sudo apt-get update
-          sudo apt-get install -y lua5.3 curl
-          curl -L https://github.com -o asl.tar.gz
-          sudo tar -xzf asl.tar.gz -C /usr/local/bin
+          sudo apt-get install -y lua5.3 build-essential git
+          git clone --depth 1 https://github.com /tmp/asl
+          cd /tmp/asl
+          cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
+          make -j$(nproc)
+          sudo make install
 
       - name: Compile Sonic 1 ROM
         run: lua5.3 build.lua
