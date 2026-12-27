@@ -9,18 +9,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Sonic 1 repo
         uses: actions/checkout@v4
+
+      - name: Checkout Macro Assembler AS
+        uses: actions/checkout@v4
+        with:
+          repository: flamewing/asl
+          path: asl-src
 
       - name: Install Lua and build AS
         run: |
           sudo apt-get update
-          sudo apt-get install -y lua5.3 build-essential git
-          git clone --depth 1 https://github.com /tmp/asl
-          cd /tmp/asl
+          sudo apt-get install -y lua5.3 build-essential
+          cd asl-src
           cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
           make -j$(nproc)
           sudo make install
+          cd ..
+          rm -rf asl-src
 
       - name: Compile Sonic 1 ROM
         run: lua5.3 build.lua
